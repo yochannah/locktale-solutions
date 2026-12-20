@@ -1,0 +1,21 @@
+{
+  "name": "locktale-solutions",
+  "version": "1.0.0",
+  "description": "my answers for locktale.",
+  "keywords": [
+    "i",
+    "love",
+    "kittens"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "tbd"
+  },
+  "license": "MIT",
+  "author": "yochannah",
+  "type": "module",
+  "main": "19.js",
+  "scripts": {
+    "test": "node --test"
+  }
+}
