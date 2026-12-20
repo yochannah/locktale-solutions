@@ -27,10 +27,7 @@ function nextRailLoc(railLoc, rails) {
 
 function bounceOffRails(stringToBounce=input, rails) {
     // init
-    let storage = {};
-    for (var i=0; i<rails; i++) {
-        storage[i] = [];
-    }
+    var { i, storage } = initStorage(rails);
     let railLoc = initRailLoc();
     //iterate through input and push to storage
     for (var i=0; i<stringToBounce.length; i++) {
@@ -42,13 +39,20 @@ function bounceOffRails(stringToBounce=input, rails) {
     return storage;
 }
 
-export function encode(stringToEncode, rails = 3) {
+function initStorage(rails) {
+    let storage = {};
+    for (var i = 0; i < rails; i++) {
+        storage[i] = [];
+    }
+    return { i, storage };
+}
+
+export function encode(stringToEncode, rails) {
     let railed = bounceOffRails(stringToEncode, rails);
     let encoded = "";
     for (var i=0; i<rails; i++) {
         let tmp = railed[i].join("");
         encoded += tmp;
-        console.log("Rail ", i, ": ", tmp);
     }
     return encoded;
 }
@@ -56,26 +60,33 @@ export function encode(stringToEncode, rails = 3) {
 console.log("Encoding: ", encode("ABCDEFGHIJKLMNOP", rails));
 
 function getMaxRailGap(rails) {
-    return (rails*2)-1;
+    return (rails*2)-3;
 }
 
-function GetAllRailGaps(rails) {
+function getAllRailGaps(rails) {
     let maxRailGap = getMaxRailGap(rails);
+    console.log("Max Rail Gap: ", maxRailGap);
     let railGaps = [];
     for (var i=0; i<rails; i++) {
-        railGaps.push(maxRailGap - (i*2));
+        let gapa = maxRailGap - (i*2);
+        let gapb = (i*2)-1;
+
+        if (gapa == maxRailGap) {
+            gapb = 0;
+        } else if (gapb == maxRailGap) {
+            gapa = 0;
+        }
+
+        railGaps.push([Math.abs(gapa), Math.abs(gapb)]);
     }
     return railGaps;
 }
 
 export function decode(encodedString, rails) {
-    let theString = encodedString.split("").reverse();
-    let railLoc = initRailLoc();
-    let storage = bounceOffRails(encodedString, rails);
-    let decoded = "";
-    for (var i=0; i<encodedString.length; i++) {
-        decoded += storage[railLoc.current].shift();
-        railLoc = nextRailLoc(railLoc, rails);
-    }
-    return decoded;
+    let theString = encodedString.split("");
+    let storage = initStorage(rails);
+    storage.rules = getAllRailGaps(rails);
+    console.log(storage);
+
+    return true;
 }
