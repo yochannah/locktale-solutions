@@ -83,10 +83,31 @@ function getAllRailGaps(rails) {
 }
 
 export function decode(encodedString, rails) {
-    let theString = encodedString.split("");
-    let storage = initStorage(rails);
-    storage.rules = getAllRailGaps(rails);
-    console.log(storage);
+    const railLengths = Array(rails).fill(0);
+    let railLoc = initRailLoc();
 
-    return true;
+    for (var i = 0; i < encodedString.length; i++) {
+        railLengths[railLoc.current]++;
+        railLoc = nextRailLoc(railLoc, rails);
+    }
+
+    const storage = initStorage(rails).storage;
+    let offset = 0;
+
+    for (var i = 0; i < rails; i++) {
+        storage[i] = encodedString
+            .slice(offset, offset + railLengths[i])
+            .split("");
+        offset += railLengths[i];
+    }
+
+    let decoded = "";
+    railLoc = initRailLoc();
+
+    for (var i = 0; i < encodedString.length; i++) {
+        decoded += storage[railLoc.current].shift();
+        railLoc = nextRailLoc(railLoc, rails);
+    }
+
+    return decoded;
 }

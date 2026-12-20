@@ -7,5 +7,5 @@ test("encodes the sample input", () => {
 });
 
 test("decodes the sample input", () => {
-  assert.equal(decode("AEIMBDFHJLNPCGKO", 5), "ABCDEFGHIJKLMNOP");
+  assert.equal(decode("AEIMBDFHJLNPCGKO", 3), "ABCDEFGHIJKLMNOP");
 });
