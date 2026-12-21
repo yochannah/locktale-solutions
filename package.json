@@ -14,7 +14,7 @@
   "license": "MIT",
   "author": "yochannah",
   "type": "module",
-  "main": "19.js",
+  "main": "index.js",
   "scripts": {
     "test": "node --test"
   }
